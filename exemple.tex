@@ -6,13 +6,21 @@
 \usepackage[brazil]{varioref}
 \usepackage[square,sort,comma,super,authoryear]{natbib}
 \usepackage{xmpmulti}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{pifont}
+
+\newcommand{\cmark}{\textcolor{green!60!black}{\ding{51}}}
+\newcommand{\xmark}{\textcolor{red}{\ding{55}}}
 \usepackage{epsfig}
 \usepackage{subcaption}
 \captionsetup{compatibility=false}
 \usepackage{ru,graphicx,hyperref,url} % 
-
-\addtobeamertemplate{block begin}{}{\justifying}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,
+                decorations.pathreplacing,calc}
 \setbeamertemplate{section in toc}[sections numbered]
+\usepackage{bussproofs}
 \AtBeginSection[]
 {
   \begin{frame}{Table of Contents}
@@ -47,7 +55,7 @@
 %  - next the institute information as displayed on the title slide
 \institute[Universidade Estadual de Campinas]{Universidade Estadual de Campinas (UNICAMP)\\
   Centro de Lógica, Epistemologia e História da Ciência (CLE) \\
-  Bolsista FAPESP nº 2024/00807-6
+  Bolsista FAPESP nº 2024/00807-6\\~\\1st seminar on PAMPA
   }
 
 % Add a date and possibly the name of the event to the slides
@@ -77,322 +85,804 @@
 % highlighted. Note that the number of sections determines the size of the top 
 % bar, and hence the university name and logo. If you do not add any sections 
 % they will not be visible.
-\section{Paradoxos: }
-\subsection{Digital Documentation}
-\begin{frame}
-    \frametitle{Motivation}
-    \framesubtitle{Digital Documentation}
-    \justifying The current conditions of a construction, also called “as-is” building, must be correctly observed, obtained and analyzed in many applications \citep{remondino2011} such: 
-    
-    \begin{itemize}[<+-| alert@+>]
-        \item Historic Documentation
-        \item Restoration
-        \item Conservation
-    \end{itemize}
-\end{frame}
+\section{Paradoxos: um desafio no cerne da lógica}
 
-\begin{frame}
-    \frametitle{Motivation}
-    \framesubtitle{Digital Documentation}
-    \justifying Laser sensors are commonly applied in building data acquisition, resulting in an extremely precise representation, although expensive and its high computational cost.
-    
-    \begin{figure}
-        \centering
-        \includegraphics[scale=.16]{images/6}
-        \caption{Field equipment necessary for acquisition. Source: \citep{oldow2008application}}
-    \end{figure}
-    
-\end{frame}
+\begin{frame}{O que é um paradoxo?}
+  \centering
 
-\begin{frame}
-    \frametitle{Motivation}
-    \framesubtitle{Digital Documentation}
+  \begin{tikzpicture}[
+    caixa/.style={
+      draw, thick, rounded corners=3pt,
+      align=center, minimum width=2.6cm,
+      minimum height=1.2cm, font=\bfseries
+    }
+  ]
+    \node[caixa, draw=green!45!black, fill=green!8] (premissas)
+      {Premissas\\aceitáveis};
 
-    \begin{block}{Point Cloud}
-        \begin{figure}
-        \includegraphics[scale=.2]{images/pc}
-        \caption{The laser scanning process for measuring 3D point. Source: \citep{tang2010automatic}}
-        \end{figure}
-    \end{block}    
-\end{frame}
+    \node[caixa, draw=red!65!black, fill=red!8,
+          right=3.3cm of premissas] (conclusao)
+      {Conclusão\\inaceitável};
 
-\begin{frame}
-    \frametitle{Motivation}
-    \framesubtitle{Digital Documentation}
-    \justifying
-    Combining a large set of pictures, toke from different angle, and applying a method called \textit{Structure from Motion} a similar result can be achieved.
+    \draw[-{Stealth[length=2.5mm]}, thick]
+      (premissas.east) --
+      node[above=2pt, font=\small] {raciocínio válido}
+      (conclusao.west);
+  \end{tikzpicture}\\
+  \cite{sainsbury2009paradoxes}
 
-    \begin{figure}
-        \centering
-        \includegraphics[scale=.7]{images/Colosseum}
-        \caption{Point cloud generation with SfM. Source: Bundler Project.}
-    \end{figure}
-\end{frame}
+  \par\vfill
+\pause
+\begin{block}{}
+    Diferentemente de uma falácia, um paradoxo parte de premissas aceitáveis e um raciocínio válido. Muitas vezes, rejeitar a conclusão requer \textbf{abandonar} algum princípio fundamental lógico.
+\end{block}
 
-\subsection{UAV acquisition difficulties}
-\begin{frame}
-    \frametitle{Motivation}
-    \framesubtitle{UAV acquisition difficulties}
-    \justifying 
-    Unlike laser sensors, \textit{Unmanned Aerial Veichels} (UAV) with digital cameras are now affordable and user-friendly.
-    \begin{figure}
-        \centering
-        \includegraphics[scale=.18]{images/drone}
-        \caption{Eight-rotor UAV platform (BNU-D8-1) fitted with Cannon 5DII. Source: \citep{xu2014tridimensional}.}
-    \end{figure}
-\end{frame}
-
-\begin{frame}
-    \frametitle{Motivation}
-    \framesubtitle{UAV acquisition difficulties}
-    \justifying Despite this, a universal data (image) acquisition protocol is not yet available, what make it an effective but still experimental process. Particularly in cultural heritage, is not a trivial task due:
-    
-    \begin{itemize}[<+-| alert@+>]
-        \item Partial occlusion
-        \item Element uniqueness
-        \item Weather conditions
-        \item etc...
-    \end{itemize}
-\end{frame}
-
-\begin{frame}
-    \frametitle{Motivation}
-    \framesubtitle{UAV acquisition difficulties}
-    \justifying 
-    
-    \begin{block}{Question}
-   What is required to develop a standard protocol applicable to image acquisition of heritage by adopting UAV systems?
-    \end{block}    
-    
-\end{frame}
-
-\section{Theoretical Background}
-\subsection{Photogrammetry}
-\begin{frame}
-  \frametitle{Theoretical Background}
-  \framesubtitle{Photogrammetry}
-  \justifying
-   Photogrammetry is the science of making measurements from photographs, based on camera calibration.  
-   
-   \begin{figure}
-        \centering
-        \includegraphics[scale=.15]{images/cam_par}
-        \caption{Camera parameters for distance estimation. Source: \citep{wenzel2013image}}
-    \end{figure}
 
 \end{frame}
 
-\begin{frame}
-  \frametitle{Theoretical Background}
-  \framesubtitle{Photogrammetry}
-  \justifying
-  According to \citep{murtiyoso2016acquisition}, there are different established and trustworthy image acquisition protocols. This methods share common characteristics, such as:
-   
-   \begin{itemize}
-       \item Position and sensor calibration steps
-       \item Angle convergence
-       \item Image overlay
-   \end{itemize}
+\begin{frame}{Perigo! Paradoxos à frente}
+  \centering
+  \begin{tikzpicture}[
+    x=.94cm, y=1cm,
+    personagem/.style={anchor=south, inner sep=0pt, outer sep=0pt}
+  ]
+    % Escala de 0 a 10
+    \shade[
+      left color=green!65!black,
+      middle color=yellow!90!orange,
+      right color=red!85!black,
+      rounded corners=2pt
+    ] (0,-.10) rectangle (10,.10);
 
-\end{frame}
+    \foreach \n in {0,...,10}{
+      \draw[black!70] (\n,-.10) -- (\n,-.20);
+      \node[below, font=\small] at (\n,-.20) {\n};
+    }
 
-\subsection{Structure from Motion}
-\begin{frame}
-  \frametitle{Theoretical Background}
-  \framesubtitle{Structure from Motion}
-  \justifying
-  
-  \textit{Structure from Motion} (SfM) techniques uses overlapping pictures to extract object information by using camera internal parameters for orientation \citep{micheletti2015structure}.
- 
-    \begin{figure}
-        \centering
-        \includegraphics[scale=.17]{images/sfm}
-        \caption{3D point triangulation by finding the point $\mathbf{p}$ that lies nearest to all of the optical rays $\mathbf{c}_{j} + d_{j}\mathbf{\hat{v}}_{j} $. Source: \citep{szeliski2010computer}}
-    \end{figure}
-\end{frame}
+    % Imagens alinhadas com as marcas 1 e 10
+    \draw[green!45!black, thick] (1,.10) -- (1,.42);
+    \node[personagem] at (1,.42)
+      {\includegraphics[height=1.75cm]{2a876e1f0fe265f6bb5ddff597819c36.jpg}};
 
-
-\begin{frame}
-  \frametitle{Theoretical Background}
-  \framesubtitle{Structure from Motion}
-  \justifying
-   For outstanding outcome, it is imperative:
-   
-   \begin{itemize}
-       \item Generous collection of images
-       \item Similar pictures took from rotated points of view (vertical and horizontal)
-       \item Depth and range variable points of view
-   \end{itemize}
-  
-\end{frame}
-
-
-\section{Proposed Approach}
-\begin{frame}{Proposed Approach}
-
-\begin{block}{Pipeline}
-        \begin{figure}
-        \includegraphics[scale=.35]{images/dia}
-        \caption{Activity diagram of an effective approach for acquisition systems to structure modeling using SfM techniques. Source: author.}
-        \end{figure}
-    \end{block}    
-
-\end{frame}
-
-\subsection{Calibration}
-\begin{frame}{Proposed Approach}
-\framesubtitle{Calibration}
-\justifying
-
+    \draw[red!75!black, thick] (10,.10) -- (10,.42);
+    \node[personagem] at (10,.42)
+      {\includegraphics[height=2cm]{pinocchio_PNG30.png}};
+  \end{tikzpicture}
+\pause
 \begin{itemize}
-    \item 3D model construction requires precise sensor position estimation
+    \item Paradoxo do Barbeiro: abandono da pressuposição de \textbf{existência} de um barbeiro que barbeia todos e somente aqueles que não se barbeiam.
+    \item Paradoxo do Mentiroso: abandono de... \textbf{Princípio de Bivalência}? \textbf{Fechamento semântico} da linguagem? \textbf{Princípio de Explosão}? 
+\end{itemize}
+  
+\end{frame}
+
+\begin{frame}{Como domar paradoxos}
+
+% No slide
+  \centering
+  \begin{tikzpicture}[
+    node distance=4mm,
+    caixa/.style={
+      draw=blue!60!black, fill=blue!6, rounded corners=3pt,
+      text width=1.9cm, minimum height=1.4cm,
+      inner xsep=2pt, align=center, font=\small
+    },
+    seta/.style={-{Stealth[length=2mm]}, thick}
+  ]
+    \node[caixa] (paradoxos)
+      {Paradoxos\\lógicos};
+
+    \node[caixa, right=of paradoxos] (conclusao)
+      {Conclusão\\inaceitável};
+
+    \node[caixa, right=of conclusao, text width=2.7cm] (abandono)
+      {Abandono de\\algum princípio\\lógico};
+
+    \node[caixa, right=of abandono] (revisao)
+      {Revisão\\da lógica};
+
+    \draw[seta] (paradoxos) -- (conclusao);
+    \draw[seta] (conclusao) -- (abandono);
+    \draw[seta] (abandono) -- (revisao);
+  \end{tikzpicture}
+  \pause
+\par\vfill
+  \textbf{Lógicas não-clássicas} surgem naturalmente neste contexto como resultado do abandono de princípios lógicos clássicos.
+\end{frame}
+
+
+\begin{frame}{O Paradoxo do Mentiroso}
+    
+\begin{center}\textcolor{blue}{Esta sentença é falsa.}\end{center}\pause
+   Formalizando esta sentença em FOL com um predicado unário $T\langle x\rangle$, 
+   \[\textcolor{blue}{p: \neg T\langle p \rangle}\]
+\pause
+    \centering
+    \includegraphics[
+        width=\linewidth,
+        height=0.75\textheight,
+        keepaspectratio
+    ]{derivacao-mentiroso.pdf}
+   
+   \end{frame}
+
+\begin{frame}{O preço de uma contradição}
+% No corpo da apresentação
+    \centering
+    \begin{tikzpicture}[
+        etapa/.style={
+            draw, rounded corners=3pt,
+            align=center, font=\small\bfseries,
+            minimum height=10mm, inner xsep=5pt
+        },
+        seta/.style={-{Stealth[length=2mm]}, thick},
+        rotulo/.style={above, font=\scriptsize}
+    ]
+        \node[etapa, draw=blue!65!black, fill=blue!8]
+            (mentiroso) {Sentença do\\Mentiroso};
+        \node[etapa, draw=orange!75!black, fill=orange!12,
+              right=13mm of mentiroso]
+            (contradicao) {Contradição};
+        \node[etapa, draw=red!70!black, fill=red!9,
+              right=13mm of contradicao]
+            (trivializacao) {Trivialização};
+
+        \draw[seta] (mentiroso) -- node[rotulo] {(FOL*)} (contradicao);
+        \draw[seta] (contradicao) -- node[rotulo] {(FOL*)} (trivializacao);
+    \end{tikzpicture}
+\par\vfill
+    Caminhos possíveis para a solução do Paradoxo do Mentiroso:
     \begin{itemize}
-        \item  Start from the highest point, allowing satellite synchronization (as much as possible).
+        \item Rejeitar o \textbf{fechamento semântico} da linguagem.\pause
+        \item Rejeitar a validade irrestrita do \textbf{Esquema-T}.\pause
+        \item Rejeitar o \textbf{Princípio do Terceiro Excluído} (PEM). \pause
+        \item Rejeitar o \textbf{Princípio de Explosão} (PE).
     \end{itemize}
-        \item Regarding the camera 
-    \begin{itemize}
-        \item Brightness, focus, contrast and saturation are currently well adjustable in auto-mode
-    \end{itemize}
+    \[
+\mathrm{FOL}^{*}=\mathrm{FOL}+
+\text{princípios de verdade e autorreferência}
+\]
+\end{frame}
+   % No preâmbulo:
+
+% No corpo do documento:
+\begin{frame}{O preço de uma contradição}
+    Vamos investigar a resposta \textbf{paraconsistente} ao Paradoxo do Mentiroso.
+\pause
+    Em lógica clássica, o Princípio de Explosão é validado. 
+    
+\begin{prooftree}
+    \AxiomC{$\alpha$}
+    \AxiomC{$\neg\alpha$}
+    \RightLabel{\scriptsize (PE)}
+    \BinaryInfC{$\beta$}
+\end{prooftree}
+\pause
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=1.2cm,
+    concept/.style={
+        draw=blue!60!black,
+        fill=blue!8,
+        rounded corners=4pt,
+        minimum height=1cm,
+        minimum width=2.8cm,
+        font=\bfseries,
+        align=center
+    }
+]
+
+\node[concept] (I) {Inconsistência};
+\node[concept, right=of I] (C) {Contradição};
+\node[concept, right=of C] (T) {Trivialidade};
+
+\path (I) -- node {$\Longleftrightarrow$} (C);
+\path (C) -- node {$\Longleftrightarrow$} (T);
+
+\end{tikzpicture}
+\end{center}
+Neste caso, como a sentença do mentiroso envolve uma contradição, a lógica trivializa por PE.
+\end{frame}
+
+\begin{frame}{O preço de uma contradição}
+    Lógicas paraconsistentes invalidam (PE). Neste caso, mesmo que a sentença do mentiroso implique uma contradição, isto não trivializa a lógica.
+\pause
+    \begin{center}
+\begin{tikzpicture}[
+    node distance=1.2cm,
+    concept/.style={
+        draw=blue!60!black,
+        fill=blue!8,
+        rounded corners=4pt,
+        minimum height=1cm,
+        minimum width=2.8cm,
+        font=\bfseries,
+        align=center
+    }
+]
+
+\node[concept] (I) {Inconsistência};
+\node[concept, right=of I] (C) {Contradição};
+\node[concept, right=of C] (T) {Trivialidade};
+
+\path (I) -- node[red, scale=1.8] {$\neq$} (C);
+\path (C) -- node[red, scale=1.8] {$\neq$} (T);
+
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{O Paradoxo do Mentiroso}
+    \begin{tikzpicture}[
+    node distance=4mm,
+    caixa/.style={
+      draw=blue!60!black, fill=blue!6, rounded corners=3pt,
+      text width=1.9cm, minimum height=1.4cm,
+      inner xsep=2pt, align=center, font=\small
+    },
+    seta/.style={-{Stealth[length=2mm]}, thick}
+  ]
+    \node[caixa] (paradoxos)
+      {Paradoxo do Mentiroso};
+
+    \node[caixa, right=of paradoxos] (conclusao)
+      {Contradição};
+
+    \node[caixa, right=of conclusao, text width=2.7cm] (abandono)
+      {Abandono \\de PE};
+
+    \node[caixa, right=of abandono] (revisao)
+      {Adoção de \\lógica paraconsistente};
+
+    \draw[seta] (paradoxos) -- (conclusao);
+    \draw[seta] (conclusao) -- (abandono);
+    \draw[seta] (abandono) -- (revisao);
+  \end{tikzpicture}
+
+  
+\end{frame}
+\section{Um mapa de labirintos e caminhos}
+
+
+\begin{frame}{O perigo da trivialização}
+Recordemos o nosso esquema geral de paradoxos lógicos 
+\\~\\
+\begin{center}  \begin{tikzpicture}[
+    node distance=4mm,
+    caixa/.style={
+      draw=blue!60!black, fill=blue!6, rounded corners=3pt,
+      text width=1.9cm, minimum height=1.4cm,
+      inner xsep=2pt, align=center, font=\small
+    },
+    seta/.style={-{Stealth[length=2mm]}, thick}
+  ]
+    \node[caixa] (paradoxos)
+      {Paradoxos\\lógicos};
+
+    \node[caixa, right=of paradoxos] (conclusao)
+      {Conclusão\\inaceitável};
+
+    \node[caixa, right=of conclusao, text width=2.7cm] (abandono)
+      {Abandono de\\algum princípio\\lógico};
+
+    \node[caixa, right=of abandono] (revisao)
+      {Revisão\\da lógica};
+
+    \draw[seta] (paradoxos) -- (conclusao);
+    \draw[seta] (conclusao) -- (abandono);
+    \draw[seta] (abandono) -- (revisao);
+  \end{tikzpicture}
+  \pause
+\end{center}
+A trivialização, certamente, é uma conclusão inaceitável. Como o Paradoxo do Mentiroso mostra, a contradição é um caminho para a trivialização (caso haja PE).
+
+\textbf{Podemos resolver todos os paradoxos lógicos barrando PE?
+}
+\end{frame}
+
+
+\begin{frame}{O Paradoxo de Curry}
+    Considere a sentença de \cite{Curry1942}
+\begin{center}
+    \textcolor{blue}{Se esta sentença é verdadeira, então Mikael é Rodrigo.}
+    \end{center}
+
+    De acordo com princípios clássicos, esta sentença não pode ser falsa. Logo, por Modus Ponens, Mikael é Rodrigo. 
+
+\[\textcolor{blue}{p: T\langle p \rangle \rightarrow q}\]
+
+Como $q$ é arbitrário, podemos provar qualquer sentença a partir da sentença de Curry.\\
+(onde está a contradição?)
+\end{frame}
+
+
+\begin{frame}{Paradoxo de Curry}
+    \centering
+    \includegraphics[
+        width=\linewidth,
+        height=0.85\textheight,
+        keepaspectratio]{curry_derivacao.pdf}
+\end{frame}
+
+
+\begin{frame}{Modus Ponens e Contração}
+
+    \begin{columns}[c]
+
+        \begin{column}{0.45\textwidth}
+            \centering
+            \textbf{Modus Ponens}
+
+            \vspace{0.5cm}
+
+            \begin{prooftree}
+                \AxiomC{$\alpha$}
+                \AxiomC{$\alpha\rightarrow\beta$}
+                \RightLabel{\scriptsize (MP)}
+                \BinaryInfC{$\beta$}
+            \end{prooftree}
+        \end{column}
+
+        \begin{column}{0.50\textwidth}
+            \centering
+            \textbf{Lei de Contração}
+
+            \vspace{0.5cm}
+
+            \begin{prooftree}
+                \AxiomC{$\alpha\rightarrow
+                    (\alpha\rightarrow\beta)$}
+                \RightLabel{\scriptsize (Cont)}
+                \UnaryInfC{$\alpha\rightarrow\beta$}
+            \end{prooftree}
+        \end{column}
+
+    \end{columns}
+
+\end{frame}
+
+\begin{frame}{Paradoxo de Curry}
+    \begin{center}
+        \includegraphics[
+            width=0.95\textwidth,
+            height=0.75\textheight,
+            keepaspectratio
+        ]{Fluxograma do Paradoxo de Curry.png}
+    \end{center}
+    
+\end{frame}
+\begin{frame}{Paradoxo de Curry}\begin{itemize}
+    \item Exemplo de Lógica Contraction-free: lógica BX, de \cite{Beall2009}\pause
+    \item Exemplo de Lógica Detachment-free: lógica LP, de \cite{Priest1979}
+\end{itemize}
+
+\pause O Paradoxo de Curry e o Paradoxo do Mentiroso são exemplos de \textbf{paradoxos semânticos}, que lidam com a noção de verdade e falsidade. Outros exemplos envolvem noções modais como conhecimento, possibilidade e necessidade.
+\end{frame}
+
+\begin{frame}{A Lógica do Conhecimento}
+    Sentenças como ``Eu sei que o Homem-Aranha é o Peter Parker'', ``Rodrigo sabe que Mikael não é Rodrigo'', envolvem a noção de conhecimento. Em lógica, podemos formalizar estas sentenças utilizando lógica modal. 
+\\~\\
+    \textcolor{blue}{$K_a\varphi\qquad$} O agente $a$ sabe que $\varphi$ é o caso.
+
+    
+\end{frame}
+
+\begin{frame}{A Lógica do Conhecimento}
+    Alguns princípios envolvendo conhecimento são tratados como axiomas ou regras em lógicas modais
+    \[
+    \begin{array}{ll}
+        K_a(\varphi \rightarrow \psi) \rightarrow (K_a\varphi \rightarrow K_a\psi) & \textcolor{blue}{\text{Distributividade do conhecimento}} \\
+        K_a \varphi \rightarrow \varphi &  \textcolor{blue}{\text{Factividade}}\\
+        K_a\varphi \rightarrow \neg K_a \neg\varphi& \textcolor{blue}{\text{Consistência}}
+        \\\vdash \varphi \Rightarrow \vdash K_a\varphi & \textcolor{blue}{\text{Necessitação}} 
+    \end{array}\]
+    \pause
+    Alguns princípios derivados importantes:
+    \[\begin{array}{ll}
+        K_a(\varphi \land \psi) \leftrightarrow K_a\varphi \land K_a\psi & \textcolor{blue}{\text{Agregação}}
+        \\(K_a\varphi \lor K_a\psi) \rightarrow K_a(\varphi \lor \psi) & \textcolor{blue}{\text{Semi-distributividade de $\lor$}}
+    \end{array}\]
+\end{frame}
+\begin{frame}{Paradoxo de Moore}
+    Neste contexto epistêmico, a Sentença de Moore envolve uma situação paradoxal (\cite{Moore1942}):
+    \\~\\
+    \textcolor{blue}{Está chovendo, e eu não sei que está chovendo.}
+    \\~\\
+    Como um agente pode afirmar racionalmente uma Sentença de Moore?
+\end{frame}
+
+\begin{frame}{Paradoxo de Moore}
+    Se supusermos que o agente afirma somente aquilo que sabe ser o caso, a Sentença de Moore realmente envolve uma contradição:
+
+    \begin{prooftree}
+    \AxiomC{$K_a(p\land\neg K_a p)$}
+    \RightLabel{\scriptsize $(K\land E)$}
+    \UnaryInfC{$K_a p$}
+
+    \AxiomC{$K_a(p\land\neg K_a p)$}
+    \RightLabel{\scriptsize $(T)$}
+    \UnaryInfC{$p\land\neg K_a p$}
+    \RightLabel{\scriptsize $\land E$}
+    \UnaryInfC{$\neg K_a p$}
+
+    \RightLabel{\scriptsize $\neg E$}
+    \BinaryInfC{$\bot$}
+\end{prooftree}
+\end{frame}
+
+\begin{frame}{Paradoxo de Moore}
+    A lógica epistêmica, por si só, não parece oferecer uma solução satisfatória ao Paradoxo de Moore. O que podemos fazer, neste caso, não é abandonar algum princípio epistêmico, mas \textbf{enriquecer} a nossa lógica e \textbf{reformular} o paradoxo.
+
+    \begin{center}  \begin{tikzpicture}[
+    node distance=4mm,
+    caixa/.style={
+      draw=blue!60!black, fill=blue!6, rounded corners=3pt,
+      text width=1.9cm, minimum height=1.4cm,
+      inner xsep=2pt, align=center, font=\small
+    },
+    seta/.style={-{Stealth[length=2mm]}, thick}
+  ]
+    \node[caixa, text width=1.5cm] (paradoxos)
+      {Paradoxo\\de Moore};
+
+    \node[caixa, right=of paradoxos, text width=1.8cm] (conclusao)
+      {Contradição};
+
+    \node[caixa, right=of conclusao, text width=2cm] (abandono)
+      {Reformulação da Sentença de Moore};
+
+    \node[caixa, right=of abandono] (revisao)
+      {Expansão da Lógica};
+
+      \node[caixa, right=of revisao](adocao)
+      {Adoção da Lógica Epistêmica Dinâmica};
+
+    \draw[seta] (revisao) -- (adocao)
+    \draw[seta] (paradoxos) -- (conclusao);
+    \draw[seta] (conclusao) -- (abandono);
+    \draw[seta] (abandono) -- (revisao);
+  \end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{Paradoxo de Moore}
+    A lógica epistêmica dinâmica, em particular a \textbf{Lógica do Anúncio Público}, adiciona um operador modal binário de anúncio de sentenças.
+
+    \[\textcolor{blue}{[\varphi]\psi}\qquad \text{Após o anúncio de $\varphi$, $\psi$ é verdadeira.}\]
+\pause
+    Neste contexto, a Sentença de Moore é tratada como um anúncio. \textbf{O que acontece depois de anunciarmos esta sentença?}
+\end{frame}
+
+
+\begin{frame}{Lógica do Anúncio Público}
+A lógica do anúncio público é axiomatizada por \textbf{axiomas de redução}, isto é, axiomas que reduzem fórmulas de anúncio a fórmulas sem anúncio (\cite{vanDitmarsch2008}).
+\pause
+\[\begin{array}{ll}
+A1 & [\varphi]p \leftrightarrow \varphi \rightarrow p\\
+A2 & [\varphi]\neg\psi \leftrightarrow (\varphi \rightarrow \neg[\varphi]\psi)\\
+A3 & [\varphi]K_a\psi \leftrightarrow (\varphi \rightarrow K_a[\varphi]\psi)\\
+A4 & [\varphi](\psi_1 \land \psi_2) \leftrightarrow [\varphi]\psi_1 \land [\varphi]\psi_2\\
+A5 & [\varphi][\psi]\delta \leftrightarrow [\varphi \land [\varphi]\psi]\delta
+\end{array}\]
+\end{frame}
+
+
+\begin{frame}{Anúncios sem sucesso}
+\begin{itemize}
+  \item  Na Lógica do Anúncio Público, fórmulas podem se tornar falsas depois de anunciadas (eu posso guardar um segredo dizendo ``Você não sabe que eu gosto de você''?).
+\pause
+  \item  Anúncios que sempre se tornam falsos depois de anunciados são chamados de \textbf{anúncios sem sucesso}.
 \end{itemize}
     
 \end{frame}
 
-\subsection{Flight Protocol}
-\begin{frame}
-  \frametitle{Proposed Approach}
-  \framesubtitle{Flight Protocol}
-  \justifying
-  
-  A path capable to cover full angle variation of the structure, parallel and perpendicular, is the hardest challenge in UAV flight planning.
-  
-  \begin{figure}[ht]
-        \begin{minipage}[b]{0.45\linewidth}
-            \justifying
-            \includegraphics[width=\textwidth]{images/fpa}
-            \caption{Height and weight portions fully covered.}
-            \label{fig:a}
-        \end{minipage}
-        \hspace{0.5cm}
-        \begin{minipage}[b]{0.45\linewidth}
-             \justifying
-            \includegraphics[width=\textwidth]{images/fpb}
-            \caption{Flight plan with high angle variation.}
-            \label{fig:b}
-        \end{minipage}
-    \end{figure}
-    \vspace{-.5cm}
-    \centering \small{(Source: author)}
-\end{frame}
+\begin{frame}{Anúncios sem sucesso}
 
-\subsection{Evaluation}
-
-\begin{frame}{Proposed Approach}
-  \framesubtitle{Evaluation}
-
-    Once collected and processed, data could be evaluated comparing regional projection of point cloud to it equivalent “as-design”.    
-    
-    \begin{figure}
-    \begin{subfigure}{1\linewidth}
-        \begin{center}
-            \includegraphics[width=8cm]{images/compare_clock}
-        \end{center}
-    \end{subfigure}
-    \begin{subfigure}{1\linewidth}
-        \begin{center}
-            \includegraphics[width=8cm]{images/compare_wall}
-        \end{center}
-    \end{subfigure}
-      \caption{Comparative among projections and project views. Source: author}
-    \end{figure}
-        
-\end{frame}
-
-
-\section{Conclusion}
-\subsection{Partial Results}
-\begin{frame}{Conclusion}
-\framesubtitle{Partial Results}
-    \justifying
-    \begin{columns}
-        \begin{column}{0.47\textwidth}
-            \begin{figure}
-              \vspace{-0.3cm}
-              \centering
-               {\epsfig{file = images/elementos, width = 3.5cm}}
-             \end{figure}
-        \end{column}
-        \begin{column}{0.7\textwidth}
-        \tiny\begin{itemize}
-            \item[] a. Right Bell Tower;
-            \item[] b. Left Bell Tower; 
-            \item[] c. Double pediment with a clock on the tympanum. Straight cymatium (2) and scrolled pediment (1); 
-            \item[] d. Frontispiece, with spare bell towers base (cornice highlighted in the figure made up of cymatium and friezes).
-            \item[] g. Main door with lintel in segmental arch and door frame both in carved stone.
-            \item[] h. Bell towers base;
-            \end{itemize}
-        \end{column}
-    \end{columns}
-    \vspace{-0.3cm}
-    \tiny{
-    \begin{table}
-        \caption{Analysis of segmented regions compared to the as-designed model.}
-        \centering
-        \begin{center}
-        \begin{tabular}{|c|c|c|c|}
-              \hline
-              COMPONENTS & PRECISION & RECALL &  ACCURACY\\
-              \hline
-              Frontispiece with voids of windows and doorways  &  87,73 & 93,37 & 85,76 \\
-              \hline
-              Tower base (right) & 94,63 & 86,56 & 84,79 \\
-              \hline
-              Tower base (left) & 94,34 & 94,68 & 90,89 \\
-              \hline
-              Right Bell Tower & 85,30 & 89,45 & 83,44 \\
-              \hline
-              Left Bell Tower  & 84,41 & 63,92 & 69,45 \\
-              \hline
-              Double pediment (tympanum and cymatium) & 55,68 & 39,29 & 82,32 \\
-              \hline
-              Scrolled pediment & 96,02 & 87,18 3 & 91,18 \\
-              \hline
-        \end{tabular}
-        \end{center}
-
-    \end{table}}
+Por meio de sucessivas reduções, podemos mostrar que
+\[\vdash_{PAL}[p \land \neg K_ap]\neg(p \land \neg K_a p)\]
+\pause
+Assim, a Sentença de Moore é uma fórmula sem sucesso: sempre que tentamos anunciá-la, ela se torna falsa. A estranheza pragmática identificada por Moore, na verdade, é um aspecto dinâmico desta fórmula. O aspecto aparentemente paradoxal é resultado de considerar um fenômeno dinâmico como um fenômeno meramente estático.
     
 \end{frame}
+\begin{frame}{Paradoxo de Fitch}
+    \begin{itemize} 
+    \item O Paradoxo de Fitch, ao contrário dos demais, não trivializa a lógica. No entanto, este Paradoxo tem como conclusão uma tese filosófica altamente implausível para o verificacionismo. 
+\pause
+   \item Começamos com uma lógica bi-modal contendo as modalidades de possibilidade, e conhecimento. 
+   \end{itemize}
+\end{frame}
 
-\subsection{UAV and SfM popularization}
-\begin{frame}
-  \frametitle{Conclusion}
-  \framesubtitle{UAV and SfM popularization}
-  \justifying
+\begin{frame}{Paradoxo de Fitch}
+    O Paradoxo de Fitch explora as consequências da tese verificacionista
+    \[\textcolor{blue}{\varphi \rightarrow \Diamond K \varphi}\]
+
+    Tomemos $\varphi = (p \land \neg K_a p)$. Como já sabemos, $\vdash \neg K_a (p \land \neg K_a p)$. Logo, $\neg \Diamond K_a (p \land \neg K_a p)$. 
+
+
+\end{frame}
+
+\begin{frame}{Paradoxo de Fitch}
+    \begin{center}
+        \includegraphics[
+            width=0.95\textwidth,
+            height=0.75\textheight,
+            keepaspectratio
+        ]{fitch_derivacao.pdf}
+    \end{center}
+\pause
+    \begin{center}
+\begin{tikzpicture}[
+    node distance=3cm,
+    >=Latex,
+    concept/.style={
+        rounded corners=4pt,
+        minimum width=3.5cm,
+        minimum height=1.6cm,
+        align=center,
+        thick
+    }
+]
+
+\node[concept, draw=blue!60!black, fill=blue!8]
+    (C) {
+        \textbf{Cognoscibilidade}\\[0.2cm]
+        $\alpha\rightarrow\Diamond K\alpha$
+    };
+
+\node[concept, draw=red!70!black, fill=red!8,
+    right=of C]
+    (O) {
+        \textbf{Onisciência}\\[0.2cm]
+        $\alpha\rightarrow K\alpha$
+    };
+
+\draw[->, very thick] (C) --
+    node[above, font=\scriptsize]
+    {} (O);
+
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+
+\begin{frame}{Lógica da Crença}
+    A noção de crença, assim como a de conhecimento, também pode ser tratada de maneira modal, abandonando o axioma da factividade.
+\pause
+\[\textcolor{blue}{B_a\varphi} \qquad \text{O agente $a$ acredita que $\varphi$ é verdadeira.}\]
+\pause
+Com algumas intuições básicas sobre crença, também geramos situações problemáticas, como mostra o \textbf{Paradoxo da Loteria}.
+    
+\end{frame}
+%%Paradoxo do mentiroso
+
+\begin{frame}{Paradoxo da Loteria}
+    Imaginemos que você compre um bilhete de loteria. Por um lado, você acredita que há um bilhete ganhador entre todos os bilhetes. Por outro lado, você acredita que o bilhete que você tem (nem qualquer outro tomado individualmente) não é o bilhete ganhador, pois a probabilidade de ele ser o bilhete ganhador é muito baixa.\\~\\
+    Formalizando esta situação em lógica doxástica, obtemos um paradoxo.
+\end{frame}
+%%O paradoxo de curry
+%%o paradoxo de moore 
+%%o paradoxo do exame surpresa
+%%o paradoxo de fitch
+\begin{frame}{Paradoxo da Loteria}
+    $\begin{array}{lll}
+        1. & B_a(t_1 \lor t_2 \lor \cdots \lor t_n) & \text{Hipótese} \\
+        2. &  B_a \neg t_1 \land B_a\neg t_2 \land \cdots \land  B_a \neg t_n & \text{Hipótese}\\
+        3. & B_a(\neg t_1 \land \neg t_2 \land\cdots \land \neg t_n) & 2, \text{Agregação}\\
+        4. & B_a( \neg(t_1 \lor t_2 \lor \cdots \lor t_n)) & 3,\ \text{De Morgan, Rep. Eq.}
+        \\5. & B_a \bot & 1,4,\ \text{Agregação}
+        \\6. & \neg B_a \bot & \text{Consistência da Crença}
+        \\7. & \bot & 5,6
+    \end{array}$
+\end{frame}
+
+\begin{frame}{Paradoxo da Loteria}
+\centering
+
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Latex,
+    concept/.style={
+        draw=blue!60!black,
+        fill=blue!8,
+        rounded corners=4pt,
+        minimum height=1cm,
+        inner sep=6pt,
+        font=\bfseries,
+        align=center
+    },
+    arrow/.style={->, thick}
+]
+
+\node[concept] (L) at (0,0)
+    {Paradoxo\\ da Loteria};
+
+\node[concept] (C) at (3,0)
+    {Contradição};
+
+\node[concept] (P) at (7,1.5)
+    {Lógica doxástica\\ paraconsistente};
+
+\node[concept] (A) at (7,0)
+    {Lógica doxástica\\ não-adjuntiva};
+
+\node[concept] (N) at (7,-1.5)
+    {Lógica doxástica\\ não-normal};
+
+% Setas
+\draw[arrow] (L) -- (C);
+\draw[arrow] (C.east) -- (P.west);
+\draw[arrow] (C.east) -- (A.west);
+\draw[arrow] (C.east) -- (N.west);
+
+% Chave agrupando as três alternativas
+\draw[
+    decorate,
+    decoration={brace, amplitude=7pt},
+    thick
+]
+($(P.north east)+(0.25,0)$) --
+($(P.north east |- N.south)+(0.25,0)$)
+node[midway, right=12pt, align=center, font=\bfseries]
+    {Como escolher\\ a lógica\\ a adotar?};
+
+\end{tikzpicture}%
+}
+\\~\\\pause
+A lógica paraconsistente permite a possibilidade de crenças contraditórias, a lógica não-adjuntiva barra (no nível proposicional) a agregação, e a lógica não-normal barra a agregação (no nível modal). 
+\end{frame}
+\section{Paradoxos são enigmas em outras lógicas?}
+
+
+\begin{frame}{Paradoxos como enigmas}
+    A apresentação destes paradoxos sugere que, em muitos casos, o paradoxo pod ser tratado como um enigma a ser resolvido (em outra lógica). Considere o Paradoxo do Mentiroso. 
+
+    \[\textcolor{blue}{\alpha : \neg T\langle \alpha \rangle}\]
+
+    Na lógica classica, é impossível encontrar valoração $v$ tal que $v(\alpha) = v(\neg T\langle \alpha\rangle)$. Em lógicas multi-valoradas, isso é reduzido ao problema de encontrar um ponto fixo na negação. 
+
+    
+\end{frame}
+
+\begin{frame}{Paradoxos como enigmas}
+     \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.80\textheight,
+        keepaspectratio
+    ]{pontofixo.png}
+\end{frame}
+
+
+\begin{frame}{A Vingança}
+    O fenômeno da vingança de paradoxos acontece quando deslocamos um paradoxo para uma lógica alternativa, mas esse movimento permite gerar novas variações que são genuinamente paradoxais na lógica alternativa.
+
+    \begin{block}{A Vingança do Mentiroso}
+        Em uma lógica com três valores de verdade, $t, b, f$, onde $b$ é um ponto fixo para a negação, podemos resolver o paradoxo para a seguinte sentença:
+\begin{center}
+    \textcolor{blue}{Esta sentença é falsa.}
+\end{center}        Não obstante, podemos formular uma versão mais forte deste paradoxo que realmente é paradoxal:
+\begin{center}
+    \textcolor{red}{Esta sentença não é verdadeira.}
+\end{center}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Revisão de Lógicas e Paradoxos}
+\centering
+
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+    >=Latex,
+    concept/.style={
+        draw=blue!60!black,
+        fill=blue!8,
+        rounded corners=4pt,
+        minimum width=3cm,
+        minimum height=1.2cm,
+        align=center,
+        font=\bfseries
+    },
+    criterion/.style={
+        draw=green!50!black,
+        fill=green!8,
+        rounded corners=4pt,
+        minimum width=5.2cm,
+        minimum height=1.4cm,
+        align=center,
+        font=\bfseries
+    }
+]
+
+% Esquema geral
+\node[concept] (P) at (-4,0)
+    {Paradoxo};
+
+\node[concept] (C) at (0,0)
+    {Conclusão\\ inaceitável};
+
+\node[concept] (R) at (4,0)
+    {Revisão\\ da lógica};
+
+\draw[->, thick] (P) -- (C);
+\draw[->, thick] (C) -- (R);
+
+% Pergunta central
+\node[font=\large\bfseries, orange!80!black]
+    (Q) at (0,-1.8) {Como escolher?};
+
+\draw[->, thick]
+    (R.south) -- ++(0,-0.35) -| (Q.north);
+
+% Critérios de escolha
+\node[criterion] (E) at (-2.9,-3.8)
+    {Resolução do paradoxo\\
+     inicial como um enigma};
+
+\node[criterion] (V) at (2.9,-3.8)
+    {Resiliência a fenômenos\\
+     de vingança};
+
+% Chave agrupando os critérios
+\draw[
+    thick,
+    decorate,
+    decoration={brace, amplitude=9pt}
+]
+($(E.north west)+(0,0.2)$) --
+($(V.north east)+(0,0.2)$);
+
+\end{tikzpicture}%
+}
+\end{frame}
+
+\begin{frame}{Um Caso Paraconsistente}
+    LP e LFI1 são ambas lógicas tri-valoradas paraconsistentes. LP é um fragmento próprio de LFI1, que adiciona um operador de consistência na assinatura. Olhando para o contexto dos paradoxos semânticos, qual lógica é mais adequada? 
+    
+\centering
+
+\renewcommand{\arraystretch}{1.8}
+
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{LP}}
+ & \multicolumn{2}{c}{\textbf{LFI1}} \\
+\cmidrule(lr){2-3}
+\cmidrule(lr){4-5}
+
+\textbf{Paradoxo}
+ & \shortstack{Resolve o\\ paradoxo inicial?}
+ & \shortstack{Resiste a\\ vinganças?}
+ & \shortstack{Resolve o\\ paradoxo inicial?}
+ & \shortstack{Resiste a\\ vinganças?} \\
+\midrule
+
+Paradoxo do Mentiroso
+ & \cmark & \cmark & \cmark & \xmark \\
+
+Paradoxo de Curry
+ & \cmark & \cmark & \xmark & \xmark \\
+
+\bottomrule
+\end{tabular}%
+}
+
+\end{frame}
+
+\begin{frame}{Comentários Finais}
     \begin{itemize}
-        \item UAV popularization and SfM algorithms allow cultural heritage documenting and modelling
-        \begin{itemize}[<+-| alert@+>]
-            \item User-friendly
-            \item Affordable
-            \item But...
-            \begin{itemize}
-                \item Still needs formalization and reliability to eliminate experimental factor
-            \end{itemize}
-        \end{itemize}
-
-        \item This work introduced a UAV image acquisition protocol able to produce strong representation for cultural heritage applications
-        \vspace{-.4cm}
-        \begin{itemize}[<+-| alert@+>]
-            \item Ground stations proceedings
-            \item SfM properties
-        \end{itemize}
-        \item Future analysis in method and application are necessary, especially with different heritage objects and SfM implementations.
+        \item Paradoxos lógicos como o Paradoxo de Curry, o Paradoxo do Mentiroso, colocam desafios a aspectos fundamentais dos conectivos lógicos. \pause
+        \item Alguns paradoxos como o caso do Paradoxo de Fitch possuem consequências que importam à filosofia em geral, não apenas à lógica. 
+\pause        \item A análise de paradoxos nos permite perceber aspectos da lógica que merecem ser melhor explorados, como no caso da expansão dinâmica das lógicas epistêmicas para a resolução do Paradoxo de Moore.
     \end{itemize}
 \end{frame}
 
+\begin{frame}{Lições de sobrevivência}
+    
+\end{frame}
 
-\appendix
-
-\begin{frame}[allowframebreaks]{References}
+\begin{frame}[allowframebreaks]{Referências Bibliográficas}
     \tiny
     \bibliography{bib}
     \bibliographystyle{plainnat}
@@ -400,8 +890,10 @@
 
 \begin{frame}[plain,c]
     \begin{center}
-    \Huge Thank you!
+    \Huge Obrigado!
     \end{center}
 \end{frame}
+
+
 
 \end{document}
